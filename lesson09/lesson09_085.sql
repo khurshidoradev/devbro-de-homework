@@ -4,8 +4,9 @@
 
 CREATE OR REPLACE FUNCTION backup_customers() RETURNS void AS $$
 	DROP TABLE IF EXISTS customers_backup;
-	SELECT * INTO customers_backup
-	FROM customers
+	
+	CREATE TABLE customers_backup AS
+	SELECT * FROM customers;
 $$ LANGUAGE SQL;
 
 SELECT * FROM backup_customers();
